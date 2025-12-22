@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mando
+  name: mando
+  namespace: mando
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mando
+  template:
+    metadata:
+      labels:
+        app: mando
+    spec:
+      containers:
+        - image: ghcr.io/mealie-recipes/mealie:v1.2.0
+          name: mando
+          ports:
+            - containerPort: 9000
+
